@@ -1,7 +1,7 @@
 export const ARSENAL_TAGS = {
   development: ['Python', 'SQL', 'Javascript', 'Node.js', 'Java', 'FastAPI', 'ExpressJS', 'ReactJS', 'Springboot'],
   infrastructure: ['AWS', 'Azure', 'GCP', 'Terraform', 'GitlabCI', 'Github Actions', 'Docker', 'Kubernetes', 'Helm'],
-  data: ['PostgreSQL', 'AzureSQL', 'MongoDB', 'DynamoDB', 'Snowflake', 'Supabase'],
+  data: ['PostgreSQL', 'AzureSQL', 'MongoDB', 'DynamoDB', 'Snowflake', 'Supabase', 'Pinecone', 'Qdrant'],
   aiEngineering: ['Amazon SageMaker', 'PydanticAI', 'LangChain', 'LangGraph', 'LangChain']
 };
 
