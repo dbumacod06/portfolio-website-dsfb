@@ -7,5 +7,6 @@ export const ARSENAL_TAGS = {
 
 export const PROJECT_TAGS = {
   kafkaSystem: ['Kafka', 'Microservices', 'Kubernetes', 'Redis', 'Supabase', 'Docker'],
-  dhobyAI: ['PydanticAI', 'Streamlit', 'Google Calendar API']
+  dhobyAI: ['PydanticAI', 'Streamlit', 'Google Calendar API'],
+  interviewBot: ['FastAPI', 'LangGraph', 'OpenAI', 'Supabase', 'React', 'Voice AI']
 };

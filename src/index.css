@@ -310,7 +310,7 @@ h1.display-text {
 
 .card-side-blade-gold span,
 .card-side-blade-gold .blade-icon {
-  color: var(--on-surface-variant);
+  color: var(--on-surface);
 }
 
 .card-side-blade-gold:hover span,

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import heroPhoto from '../assets/photos/hero-photo.jpeg';
 import { ARSENAL_TAGS, PROJECT_TAGS } from '../constants/tags';
 import { PROFESSIONAL_HISTORY } from '../constants/history';
+import { PROJECTS } from '../constants/projects';
 
 const Portfolio = () => {
   const [copied, setCopied] = useState(false);
@@ -90,7 +91,7 @@ const Portfolio = () => {
               <div className="portal-ring ring-1"></div>
               <div className="portal-ring ring-2"></div>
               <div className="portal-ring ring-3"></div>
-              <div 
+              <div
                 className={`hero-image-container ${portalActive ? 'intro-spinning' : ''}`}
                 onAnimationEnd={(e) => {
                   if (e.animationName === 'intro-coin-spin') {
@@ -176,7 +177,6 @@ const Portfolio = () => {
       </section>
 
       {/* Projects Section */}
-      {/* Projects Section */}
       <div className="section-divider"></div>
       <section id="projects" className="surface-low" style={{ position: 'relative' }}>
         <div className="magic-glow glow-gold" style={{ top: '50px', right: '-50px', left: 'auto' }}></div>
@@ -187,54 +187,30 @@ const Portfolio = () => {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            <div className="glass-card ambient-shadow interactive-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.5rem' }}>
-              <div style={{ maxWidth: '800px' }}>
-                <span className="label-text text-cyan" style={{ display: 'block', marginBottom: '0.75rem' }}>Microservices & Data Streaming</span>
-                <h3 className="display-text" style={{ fontSize: '1.75rem', marginBottom: '1rem' }}>Kafka Order Processing System</h3>
-                <p style={{ margin: 0, color: 'var(--on-surface)', lineHeight: 1.6 }}>
-                  Engineered a resilient event-driven microservices architecture to process simulated orders at scale.
-                  Leveraged <span className="text-cyan">Apache Kafka</span> for message brokering and <span className="text-cyan">Redis</span> for real-time analytics.
-                  Deployed the entire multi-consumer topology (including database persistence and automated email notifications) via <span className="text-gold">Kubernetes (Minikube)</span> utilizing Supabase for inventory state tracking.
-                </p>
-                <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  {PROJECT_TAGS.kafkaSystem.map(tech => (
-                    <span key={tech} className="tech-tag">{tech}</span>
-                  ))}
+            {PROJECTS.map((project) => (
+              <div key={project.id} className={`glass-card ambient-shadow ${project.variant === 'gold' ? 'interactive-card-gold' : 'interactive-card'}`} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.5rem' }}>
+                <div style={{ maxWidth: '800px' }}>
+                  <span className={`label-text ${project.categoryColor}`} style={{ display: 'block', marginBottom: '0.75rem' }}>{project.category}</span>
+                  <h3 className="display-text" style={{ fontSize: '1.75rem', marginBottom: '1rem' }}>{project.title}</h3>
+                  <p style={{ margin: 0, color: 'var(--on-surface)', lineHeight: 1.6 }}>
+                    {project.description}
+                  </p>
+                  <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    {project.tags.map(tech => (
+                      <span key={tech} className={project.tagClass}>{tech}</span>
+                    ))}
+                  </div>
                 </div>
+                <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className={`card-ghost-btn ${project.variant === 'gold' ? 'card-ghost-btn-gold' : ''}`}>
+                  <span>View Code</span>
+                  <span className={`gem ${project.variant === 'gold' ? 'gem-gold' : ''}`} style={{ margin: 0, width: '4px', height: '4px' }}></span>
+                </a>
+                <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className={`card-side-blade ${project.variant === 'gold' ? 'card-side-blade-gold' : ''}`}>
+                  <span>VIEW REPOSITORY</span>
+                  <div className="blade-icon">→</div>
+                </a>
               </div>
-              <a href="https://github.com/dbumacod06/simple-kafka-system" target="_blank" rel="noopener noreferrer" className="card-ghost-btn">
-                <span>View Code</span>
-                <span className="gem" style={{ margin: 0, width: '4px', height: '4px' }}></span>
-              </a>
-              <a href="https://github.com/dbumacod06/simple-kafka-system" target="_blank" rel="noopener noreferrer" className="card-side-blade">
-                <span>VIEW REPOSITORY</span>
-                <div className="blade-icon">→</div>
-              </a>
-            </div>
-
-            <div className="glass-card ambient-shadow interactive-card-gold" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.5rem' }}>
-              <div style={{ maxWidth: '800px' }}>
-                <span className="label-text text-gold" style={{ display: 'block', marginBottom: '0.75rem' }}>AI Engineering</span>
-                <h3 className="display-text" style={{ fontSize: '1.75rem', marginBottom: '1rem' }}>Dhoby's AI Personal Assistant</h3>
-                <p style={{ margin: 0, color: 'var(--on-surface)', lineHeight: 1.6 }}>
-                  Developed a conversational AI agent designed to dynamically comprehend user intent via natural language and directly execute utility tasks.
-                  Built with <span className="text-gold">PydanticAI</span> and the Minimax M2.5 model, the agent seamlessly integrates with OAuth2 APIs to autonomously schedule <span className="text-cyan">Google Calendar/Meet events</span> and draft/send professional emails via <span className="text-cyan">Gmail SMTP</span> exactly as requested by the user.
-                </p>
-                <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  {PROJECT_TAGS.dhobyAI.map(tech => (
-                    <span key={tech} className="tech-tag-gold">{tech}</span>
-                  ))}
-                </div>
-              </div>
-              <a href="https://github.com/dbumacod06/pydantic-ai-assistant" target="_blank" rel="noopener noreferrer" className="card-ghost-btn card-ghost-btn-gold">
-                <span>View Code</span>
-                <span className="gem gem-gold" style={{ margin: 0, width: '4px', height: '4px' }}></span>
-              </a>
-              <a href="https://github.com/dbumacod06/pydantic-ai-assistant" target="_blank" rel="noopener noreferrer" className="card-side-blade card-side-blade-gold">
-                <span>VIEW REPOSITORY</span>
-                <div className="blade-icon">→</div>
-              </a>
-            </div>
+            ))}
           </div>
         </div>
       </section>
