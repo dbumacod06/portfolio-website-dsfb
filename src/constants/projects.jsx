@@ -4,7 +4,7 @@ import { PROJECT_TAGS } from './tags';
 export const PROJECTS = [
   {
     id: 'interviewBot',
-    title: 'Interview Bot',
+    title: 'AI Mock Interviewer',
     category: 'AI-Powered Voice Interview Platform',
     categoryColor: 'text-gold',
     variant: 'gold',
