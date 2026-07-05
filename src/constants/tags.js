@@ -1,8 +1,8 @@
 export const ARSENAL_TAGS = {
-  development: ['Python', 'SQL', 'Javascript', 'Node.js', 'Java', 'ExpressJS', 'ReactJS', 'Springboot'],
+  development: ['Python', 'SQL', 'Javascript', 'Node.js', 'Java', 'FastAPI', 'ExpressJS', 'ReactJS', 'Springboot'],
   infrastructure: ['AWS', 'Azure', 'GCP', 'Terraform', 'GitlabCI', 'Github Actions', 'Docker', 'Kubernetes', 'Helm'],
-  data: ['PostgreSQL', 'AzureSQL', 'MongoDB', 'DynamoDB', 'Snowflake'],
-  aiEngineering: ['Amazon SageMaker', 'PydanticAI', 'LangChain']
+  data: ['PostgreSQL', 'AzureSQL', 'MongoDB', 'DynamoDB', 'Snowflake', 'Supabase'],
+  aiEngineering: ['Amazon SageMaker', 'PydanticAI', 'LangChain', 'LangGraph', 'LangChain']
 };
 
 export const PROJECT_TAGS = {
