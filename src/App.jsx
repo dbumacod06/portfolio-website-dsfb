@@ -1,12 +1,7 @@
-import React from 'react';
-import Portfolio from './components/Portfolio';
+import Hexcore from './hexcore/Hexcore';
 
 function App() {
-  return (
-    <>
-      <Portfolio />
-    </>
-  );
+  return <Hexcore />;
 }
 
 export default App;

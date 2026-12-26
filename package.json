@@ -10,8 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@fontsource/marcellus": "^6.0.0",
+    "@fontsource/noto-sans-tagalog": "^6.0.0",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "react-dom": "^19.2.4",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
