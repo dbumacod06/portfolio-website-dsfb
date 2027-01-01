@@ -313,9 +313,9 @@ const Hexcore = () => {
               <li key={project.id} className="project" data-project={project.id}>
                 <div className="view project-view" data-view="project"><Gate className="fallback" /></div>
                 <h3>
-                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={project.url} target="_blank" rel="noopener noreferrer">
                     {project.title}{'\u00a0'}<External />
-                    <span className="sr-only"> (code on GitHub, opens in a new tab)</span>
+                    <span className="sr-only"> ({project.urlNote}, opens in a new tab)</span>
                   </a>
                 </h3>
                 <p>{project.summary}</p>

@@ -481,11 +481,11 @@ button.core-view { padding: 0; border: 0; background: none; cursor: pointer; }
   .gates-view { display: none; }
 }
 
-/* ---------- projects: three plates in a warm vault ---------- */
+/* ---------- projects: four plates in a warm vault ---------- */
 
 .section-projects::before { background: radial-gradient(60rem 34rem at 50% 45%, #2a2017, transparent) var(--ground); }
 .section-projects h2 { text-align: center; }
-.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .project { position: relative; display: flex; flex-direction: column; padding: 1.75rem 1.75rem 3.25rem; isolation: isolate; }
 .project::before, .project::after {
   content: '';
@@ -535,9 +535,15 @@ button.core-view { padding: 0; border: 0; background: none; cursor: pointer; }
 }
 /* Side by side, the plates share their rows: titles, text and tags line up. */
 @media (min-width: 60.01rem) {
-  .projects { grid-template-rows: repeat(4, auto); row-gap: 0; }
+  .projects { row-gap: 0; }
   .project { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .project:nth-child(n + 3) { margin-top: 1.5rem; }
   .project-view { justify-self: center; }
+}
+/* Two by two until there is room for all four in one row. */
+@media (min-width: 75rem) {
+  .projects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .project:nth-child(n + 3) { margin-top: 0; }
 }
 
 /* ---------- expertise: four disciplines around one ring ---------- */

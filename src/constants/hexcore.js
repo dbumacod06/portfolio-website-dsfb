@@ -13,6 +13,8 @@ const LEAD_BULLETS = {
 };
 
 const PROJECT_SUMMARIES = {
+  hatifize:
+    'Splits restaurant bills, rent and trips with friends and groups, down to the item, then tracks who owes whom until everyone has settled.',
   interviewBot:
     'Runs a full job interview by voice. Speech-to-text feeds a LangGraph state machine that moves the conversation through each phase.',
   kafkaSystem:
@@ -26,10 +28,12 @@ export const JOBS = PROFESSIONAL_HISTORY.map((job) => ({
   bullets: [LEAD_BULLETS[`${job.company}|${job.role}`], ...job.highlightBullets].filter(Boolean),
 }));
 
-export const HEX_PROJECTS = PROJECTS.map(({ id, title, category, repoUrl, tags }) => ({
+export const HEX_PROJECTS = PROJECTS.map(({ id, title, category, siteUrl, repoUrl, tags }) => ({
   id,
   title,
-  repoUrl,
+  // A live site wins over the code.
+  url: siteUrl ?? repoUrl,
+  urlNote: siteUrl ? 'live site' : 'code on GitHub',
   tags,
   summary: PROJECT_SUMMARIES[id] ?? category,
 }));

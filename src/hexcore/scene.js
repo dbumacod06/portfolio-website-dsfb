@@ -962,8 +962,13 @@ export function createHexcoreScene({ still = false } = {}) {
     };
   });
 
-  /* Projects: three cuts of the same crystal. */
+  /* Projects: each its own cut of the same crystal. */
   const cuts = {
+    // One crystal shared out: two halves leaning apart.
+    hatifize: () => [
+      [shardGeometry(5, 0.33, 0.95, 0.42), [-0.36, 0.06, 0], 0.16],
+      [shardGeometry(5, 0.33, 0.95, 0.42), [0.36, -0.06, 0], -0.16],
+    ],
     interviewBot: () => [[shardGeometry(6, 0.46, 1.05, 0.5), [0, 0, 0], 0]],
     kafkaSystem: () => [
       [shardGeometry(6, 0.3, 0.98, 0.56), [0, 0.1, 0], 0],

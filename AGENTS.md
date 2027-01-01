@@ -7,7 +7,7 @@ This is an interactive professional portfolio with a dark, minimal **Hextech / A
 Sections, all laid out in `src/hexcore/Hexcore.jsx`:
 - **Hero**: the 3D Hexcore, which bursts open and sends a wave through the backdrop and title.
 - **Work**: pinned timeline; scroll moves the hexgates and picks the job, which then opens on its own.
-- **Projects**: three plates with crystals.
+- **Projects**: four plates with crystals.
 - **Expertise**: skill groups around a 3D dial.
 - **Contact**: portrait, email (stored base64-encoded, decoded after mount) and links.
 

@@ -3,6 +3,23 @@ import { PROJECT_TAGS } from './tags';
 
 export const PROJECTS = [
   {
+    id: 'hatifize',
+    title: 'Hatifize',
+    category: 'Cost-Splitting Web App',
+    categoryColor: 'text-cyan',
+    variant: 'cyan',
+    siteUrl: 'https://hatifize.com',
+    tags: PROJECT_TAGS.hatifize,
+    tagClass: 'tech-tag',
+    description: (
+      <>
+        Built a Filipino cost-splitting web app for sharing restaurant bills, rent, and trips with friends and groups.
+        Expenses can be split equally, by exact amount, by percentage, or item by item, with running balances and recorded settlements.
+        Runs a <span className="text-cyan">Next.js</span> frontend and a <span className="text-gold">FastAPI</span> backend over <span className="text-cyan">PostgreSQL</span>, deployed on <span className="text-gold">DigitalOcean App Platform</span>.
+      </>
+    )
+  },
+  {
     id: 'interviewBot',
     title: 'AI Mock Interviewer',
     category: 'AI-Powered Voice Interview Platform',
